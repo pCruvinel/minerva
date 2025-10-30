@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial - {{codigoProposta}}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+        }
+        .info-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th {
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        table tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        .categoria {
+            font-weight: bold;
+            background: #e8f4f8 !important;
+        }
+        .totais {
+            background: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .totais strong {
+            font-size: 1.2em;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>PROPOSTA COMERCIAL - {{codigoProposta}}</h1>
+    
+    <div class="info-section">
+        <p><strong>Cliente:</strong> {{cliente.nome}}</p>
+        <p><strong>Responsável:</strong> {{cliente.responsavel}}</p>
+        <p><strong>CPF/CNPJ:</strong> {{cliente.cpfCnpj}}</p>
+        <p><strong>Telefone:</strong> {{cliente.telefone}}</p>
+        <p><strong>Email:</strong> {{cliente.email}}</p>
+        <p><strong>Endereço:</strong> {{cliente.endereco.logradouro}}, {{cliente.endereco.bairro}}<br>
+        {{cliente.endereco.cidade}} - {{cliente.endereco.estado}}</p>
+    </div>
+
+    <div class="info-section">
+        <p><strong>Data da Proposta:</strong> {{dataProposta}}</p>
+        <p><strong>Validade:</strong> {{validadePropostaDias}} dias</p>
+    </div>
+
+    <hr>
+
+    <h2>PROJETO</h2>
+    <p><strong>Título:</strong> {{projeto.titulo}}</p>
+    <p><strong>Objetivo:</strong> {{projeto.objetivo}}</p>
+    <p><strong>Quantidade de Unidades:</strong> {{projeto.quantidadeUnidades}}</p>
+    <p><strong>Quantidade de Blocos:</strong> {{projeto.quantidadeBlocos}}</p>
+
+    <hr>
+
+    <h2>TABELA DE SERVIÇOS</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nº</th>
+                <th>Item</th>
+                <th>Descrição</th>
+                <th>Unidade</th>
+                <th>Quantidade</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each servicos}}
+            <tr {{#if ehCategoria}}class="categoria"{{/if}}>
+                <td>{{numeracao}}</td>
+                <td>{{#if ehCategoria}}{{categoria}}{{else}}{{item}}{{/if}}</td>
+                <td>{{descricao}}</td>
+                <td>{{unidade}}</td>
+                <td>{{quantidade}}</td>
+                <td>{{totalFormatado}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>INVESTIMENTO</h2>
+    <div class="totais">
+        <p><strong>Subtotal:</strong> {{investimento.subtotal}}</p>
+        <p><strong>Impostos:</strong> {{investimento.impostos}}</p>
+        <p><strong>TOTAL:</strong> {{investimento.total}}</p>
+    </div>
+
+    <hr>
+
+    <h2>CONDIÇÕES DE PAGAMENTO</h2>
+    <p><strong>Entrada:</strong> {{pagamento.plano.entrada.percentual}}% (R$ {{pagamento.plano.entrada.valor}})</p>
+    <p><strong>Condição:</strong> {{pagamento.plano.entrada.condicao}}</p>
+    <p><strong>Parcelamento:</strong> {{pagamento.plano.parcelas.quantidade}}x de R$ {{pagamento.plano.parcelas.valor}}</p>
+    
+    <h3>Por Unidade:</h3>
+    <ul>
+        <li>Entrada: R$ {{pagamento.porUnidade.entrada}}</li>
+        <li>Valor da Parcela: R$ {{pagamento.porUnidade.valorParcela}}</li>
+    </ul>
+
+    <hr>
+
+    <h2>CRONOGRAMA</h2>
+    <p><strong>Prazo Total:</strong> {{cronograma.prazoTotalDiasUteis}} dias úteis</p>
+    
+    <h3>Atividades:</h3>
+    <ul>
+        {{#each cronograma.atividades}}
+        <li>{{atividade}}: {{duracaoDiasUteis}} dias úteis</li>
+        {{/each}}
+    </ul>
+
+    <hr>
+
+    <h2>GARANTIAS</h2>
+    <ul>
+        {{#each garantias}}
+        <li>{{this}}</li>
+        {{/each}}
+    </ul>
+</body>
+</html>
